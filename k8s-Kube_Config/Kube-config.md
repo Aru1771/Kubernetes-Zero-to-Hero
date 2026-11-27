@@ -232,3 +232,61 @@ Then create a RoleBinding for K8s-DevOps with the required permissions.
 
 <img width="1025" height="792" alt="image" src="https://github.com/user-attachments/assets/72453e20-14e4-4ace-ac7d-158f692f2a8e" />
 
+
+Simple Note:
+
+
+* If i have iam user with required eks_describe permissions.
+* Now EKS admin will create aws eks update-access-entery for my IAM role/user ARN with the required group
+
+  Eg:
+
+        aws eks create-access-entry \
+        --cluster-name production-eks \
+        --principal-arn arn:aws:iam::123456789012:role/DevOpsRole \
+        --kubernetes-groups K8s-DevOps
+      
+
+* Now this user have both authentication and autherization to the cluster.
+
+* in cluster we admin will create a role and rolebinding and in role binding will refer the Group (K8s-DevOps)
+
+Eg: 
+
+            apiVersion: rbac.authorization.k8s.io/v1
+            kind: Role
+            metadata:
+              name: devops-role
+              namespace: dev
+            rules:
+              - apiGroups: ["", "apps"]
+                resources:
+                  - pods
+                  - services
+                  - deployments
+                verbs:
+                  - get
+                  - list
+                  - watch
+                  - create
+                  - update
+                  - patch
+                  - delete
+            ---
+            apiVersion: rbac.authorization.k8s.io/v1
+            kind: RoleBinding
+            metadata:
+              name: devops-binding
+              namespace: dev
+            subjects:
+              - kind: Group
+                name: K8s-DevOps
+                apiGroup: rbac.authorization.k8s.io
+            roleRef:
+              kind: Role
+              name: devops-role
+              apiGroup: rbac.authorization.k8s.io
+
+
+we can learn this later:
+EKS Access Entries can also use EKS access policies directly. If your organization uses those policies instead of Kubernetes groups and RBAC, authorization is handled through that mechanism. Avoid unintentionally granting broader permissions through both.
