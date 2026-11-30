@@ -16,10 +16,10 @@ we can create a sepearte ns for our environments.
 
 Now we can see how to create a ns in Declarative way:
 -----------------------------------------------------
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: demo
+    apiVersion: v1
+    kind: Namespace
+    metadata:
+      name: demo
 
 cmd: kubectl create -f ns.yaml
 
