@@ -10,32 +10,35 @@ A) init container will start before the app container to perform some tasks.
 
 Now we can how we can write a pod with initContainers:
 -------------------------------------------------------
-apiVersion: v1
-kind: Pod
-metadata:
-  name: init-pod
-  labels:
-    app: emp
-spec:
-  container:
-    - name: app-cont
-      image: nginx
-      command: ['sh', '-c', 'command'] ------> in this point we are combining commands and args
-      env:
-        - name: "FirstName"
-          value: "Aravind"
-  initContainers:
-    - name: init-cont
-      image: nginx
-      command: ['sh', '-c']
-      args:['command']     ---------------> in this point we have seperated commands and arguments
+      
+      apiVersion: v1
+      kind: Pod
+      metadata:
+        name: init-pod
+        labels:
+          app: emp
+      spec:
+        container:
+          - name: app-cont
+            image: nginx
+            command: ['sh', '-c', 'command'] ------> in this point we are combining commands and args
+            env:
+              - name: "FirstName"
+                value: "Aravind"
+        initContainers:
+          - name: init-cont
+            image: nginx
+            command: ['sh', '-c']
+            args:['command']     ---------------> in this point we have seperated commands and arguments
 
 
 * How the above manifest will work ?
-  first it will create a init container and the creation of the init container will stay in pending untill the condiation which we mentioned in the init container   will satisfied.
-  once the condition is satisfied inti container will come to runnig state and app conatiner will start.
 
-  in this case our condition is to do nslookup on the service. so once the service is reachable the condition will satisfy.
+first it will create a init container and the creation of the init container will stay in pending untill the condiation which we mentioned in the init container   will satisfied.
+
+once the condition is satisfied inti container will come to runnig state and app conatiner will start.
+
+in this case our condition is to do nslookup on the service. so once the service is reachable the condition will satisfy.
 
 
 Note:
