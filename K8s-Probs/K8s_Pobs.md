@@ -61,3 +61,7 @@ Together they provide:
 hashtag#Kubernetes hashtag#DevOps hashtag#CloudComputing hashtag#SRE hashtag#TechDeepDive hashtag#AWS hashtag#EKS🚀
 
 [K8s_Probs.pdf](https://github.com/user-attachments/files/29627260/K8s_Probs.pdf)
+
+
+<img width="856" height="327" alt="image" src="https://github.com/user-attachments/assets/b27b3088-e642-47fb-a8dc-c88622423e7a" />
+
