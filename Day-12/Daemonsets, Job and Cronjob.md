@@ -19,32 +19,31 @@ Daemonsets, Job and Cronjob
  
 Daemonsets dm.yaml file:
 ------------------------
-apiVersion: apps/v1
-kind: DaemonSet
-metadata:
-  name: my-dm
-spec:
-  template:
-    metadata:
-      name: my-demo-ds
-      lables: 
-        app: demo-ds
-    spec:
-      containers:
-        - name: my-demo-ds
-          image: nginx
-          ports:
-          - containerPort: 80
-  selector:
-    matchLables:
-      app: demo-ds 
+         apiVersion: apps/v1
+         kind: DaemonSet
+         metadata:
+           name: my-dm
+         spec:
+           template:
+             metadata:
+               name: my-demo-ds
+               lables: 
+                 app: demo-ds
+             spec:
+               containers:
+                 - name: my-demo-ds
+                   image: nginx
+                   ports:
+                   - containerPort: 80
+           selector:
+             matchLables:
+               app: demo-ds 
 
 
 cmd: kubectl create -f dm.yaml
 
 
-* once we create the dm the dm pods will be created in all the worker nodes.  But it will not schedule any dm pod in control plane because  control plan will only allow
-  control plane only allow control plane components. but this dm set which we created now is our cr so control plane taint will not tollerence this.
+* once we create the dm the dm pods will be created in all the worker nodes.  But it will not schedule any dm pod in control plane because  control plan will only allow control plane components. but this dm set which we created now is our cr so control plane taint will not tollerence this.
 
 if you want to see dm:
 -----------------------
@@ -88,9 +87,6 @@ use cases:
 2. clean up logs.
 
 
-
-
-
 3. Job:
    ---
 
@@ -99,6 +95,8 @@ use cases:
 * A Job is used when you want a Pod to perform a task and finish successfully.
 * The Job itself doesn't execute your command. The Pod does.
 * The Job is the controller that makes sure the required number of successful Pods eventually happens.
+
+
 3. What does "retry execution" mean?
   "The Job will continue to retry execution of the Pods until a specified number of them successfully terminate."
 
