@@ -125,3 +125,31 @@ m6i.xlarge	4	16	4	15	58	Production Baseline (Recommended)
 m6i.2xlarge	8	32	4	30	118	High pod density
 c6i.xlarge	4	8	4	15	58	Compute-heavy (CI/CD, APIs)
 r6i.xlarge	4	32	4	15	58	Memory-heavy (Databases, Caching)
+
+
+
+Step-by-Step: How Prefix Delegation + Warm Pool Act on Your ENI
+
+1. Node Boots (Initial State):
+
+      	• The node gets 1 Primary ENI (which has its own primary IP for the EC2 host itself).
+      	• Because ENABLE_PREFIX_DELEGATION=true, it grabs Prefix #1 (16 IPs) to assign to your first pods.
+      	• Because WARM_PREFIX_TARGET=1, it immediately grabs Prefix #2 (16 IPs) to sit empty in reserve as your warm pool.
+      	• Result: Your Primary ENI now holds 32 pod IPs (16 ready to use + 16 warm reserve).
+2. Pods Start Deploying (Pods 1 to 16):
+   
+      	• Pods 1 through 16 get IPs from Prefix #1 instantly (zero AWS API delay).
+      	• The moment Pod #1 takes an IP from Prefix #1, Prefix #1 is no longer "completely free/warm."
+      	• To maintain WARM_PREFIX_TARGET=1 (one completely unused /28 block), the CNI keeps Prefix #2 untouched in reserve.
+3. Pod #17 Launches (Crossing the Threshold):
+   
+      	• Prefix #1 is now 100% full (16/16 IPs used).
+      	• Pod #17 immediately grabs the first IP from Prefix #2 with zero delay because Prefix #2 was already warm.
+      	• Because Prefix #2 now only has 15 free IPs left, you no longer have a full warm prefix. The CNI quietly calls the AWS API in the background and attaches Prefix #3 (16 new IPs) to the ENI so you always have 1 full /28 block waiting for future spikes.
+4. Pods Scale Down (Reclaiming IPs):
+   
+      	• If pods are deleted and both Prefix #2 and Prefix #3 become completely empty, you now have 2 warm prefixes instead of WARM_PREFIX_TARGET=1.
+      	• The CNI will automatically release Prefix #3 back to your VPC subnet so other nodes can use those 16 IPs.
+
+
+
