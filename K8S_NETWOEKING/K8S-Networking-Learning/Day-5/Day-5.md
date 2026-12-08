@@ -88,6 +88,8 @@ The CNI Pre-allocates a "Warm Pool" of IPs
 The moment your worker node joins the cluster, the AWS VPC CNI DaemonSet communicates with the AWS EC2 API. It immediately allocates a "warm pool" of multiple secondary private IP addresses from your subnet and binds them to the node's primary ENI. When a new pod is scheduled, the CNI instantly assigns one of these pre-allocated secondary IPs directly to the pod's network namespace.
 
 
+
+
 The Instance Type Limit (The Guardrail)
 ----------------------------------------
 
@@ -95,6 +97,9 @@ An ENI cannot hold an infinite number of IPs. Every EC2 instance type has strict
 
 • A small instance (like a t3.medium) can have a maximum of 3 ENIs, and each ENI can hold 6 private IPs (1 primary + 5 secondary). Max IPs = 18.
 • A larger instance (like a m5.large) can have a maximum of 3 ENIs, and each ENI can hold 10 private IPs. Max IPs = 30.
+
+
+<img width="818" height="590" alt="image" src="https://github.com/user-attachments/assets/60303c4c-2c53-4ce9-af92-72c1d235465e" />
 
 
 Scaling out with Secondary ENIs
