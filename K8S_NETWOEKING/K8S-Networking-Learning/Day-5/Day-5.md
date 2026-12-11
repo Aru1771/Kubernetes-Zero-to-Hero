@@ -152,4 +152,30 @@ Step-by-Step: How Prefix Delegation + Warm Pool Act on Your ENI
       	• The CNI will automatically release Prefix #3 back to your VPC subnet so other nodes can use those 16 IPs.
 
 
+WARM_IP_TARGET: Definition: Specifies the number of free IP addresses IPAMD should try to keep available for future pod assignments on each node.
 
+      WARM_IP_TARGET: "5"--Meaning: Maintain 5 free IP addresses for upcoming pods.
+
+MINIMUM_IP_TARGET: Definition: Specifies the minimum total number of IP addresses IPAMD should allocate for pod networking on a node, including addresses already assigned to pods.
+
+            MINIMUM_IP_TARGET: "30" - Meaning: Allocate at least 30 IP addresses for pod networking on that node.
+
+WARM_ENI_TARGET: Definition: Specifies the number of additional ENIs IPAMD should try to keep available for pod IP assignment.
+
+            WARM_ENI_TARGET: "1" -Meaning: Keep one additional ENI available, with its available IP addresses.
+
+This is the default behavior in the standard secondary-IP configuration. If you configure WARM_IP_TARGET, it takes precedence over WARM_ENI_TARGET.
+
+<img width="990" height="678" alt="image" src="https://github.com/user-attachments/assets/a760c5e4-47b8-47d6-ba7c-84fc5fdf7bb7" />
+
+<img width="896" height="307" alt="image" src="https://github.com/user-attachments/assets/210ee3db-675a-4463-b6a7-d09dc50099ea" />
+
+<img width="987" height="746" alt="image" src="https://github.com/user-attachments/assets/64b25b84-4441-4a06-9f2c-fb2a4fa97872" />
+
+<img width="793" height="780" alt="image" src="https://github.com/user-attachments/assets/98cf0dcb-31eb-45d3-bbec-ace8d7f00da3" />
+
+You can also inspect the CNI logs:
+
+      kubectl logs -n kube-system \
+        -l k8s-app=aws-node \
+        -c aws-node
