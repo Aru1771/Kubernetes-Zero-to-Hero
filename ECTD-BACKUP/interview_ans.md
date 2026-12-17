@@ -91,3 +91,14 @@ So, in summary:
 This gave us separate recovery mechanisms for the Kubernetes control-plane state and the application/data layer.
 
 <img width="960" height="757" alt="image" src="https://github.com/user-attachments/assets/2996758a-8068-4108-897c-c6fcbb313f58" />
+
+
+The process is:
+1. Velero CLI sends the backup request to the Kubernetes API.
+2. Velero Server starts processing the backup.
+3. Velero collects Kubernetes resources such as Deployments, Services, ConfigMaps and PVCs.
+4. Velero uploads Kubernetes resource backup data to S3.
+5. For CSI-backed PVCs, Velero creates VolumeSnapshot resources.
+6. CSI Snapshot Controller processes those resources.
+7. EBS CSI Driver requests snapshots from AWS.
+8. AWS creates EBS snapshots.
